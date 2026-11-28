@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hushtrail Coffee: café de especialidad, tostado artesanal y un espacio tranquilo en Queen Street West, Toronto.">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Hushtrail Coffee — Café de especialidad en Toronto</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6f1e8;
+      --paper: #fbf8f2;
+      --ink: #2b2118;
+      --brown: #7a5c44;
+      --terracotta: #c67b4e;
+      --sage: #9aa78d;
+      --gold: #c9a86a;
+      --line: rgba(43, 33, 24, .13);
+      --muted: #817568;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --shadow: 0 22px 60px rgba(43, 33, 24, .10);
+      --radius: 24px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 56px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--brown); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--terracotta); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 42px; }
+    .section-heading h2 { max-width: 600px; margin: 12px 0 0; font: 500 clamp(2.3rem, 5vw, 4rem)/1.08 var(--serif); letter-spacing: -.045em; }
+    .section-heading p { max-width: 330px; margin: 0 0 5px; color: var(--muted); }
+    .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 23px; border: 1px solid transparent; border-radius: 999px; background: var(--terracotta); color: #fffaf4; font-size: 12px; font-weight: 700; letter-spacing: .02em; cursor: pointer; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+    .btn:hover { transform: translateY(-3px); background: #ae6842; box-shadow: 0 12px 24px rgba(198, 123, 78, .23); }
+    .btn-light { background: var(--paper); color: var(--ink); }
+    .btn-light:hover { background: #fff; }
+    .btn-outline { color: var(--ink); background: transparent; border-color: rgba(43, 33, 24, .28); }
+    .btn-outline:hover { color: #fffaf4; background: var(--ink); border-color: var(--ink); }
+    .arrow { font-size: 17px; line-height: 1; transition: transform .25s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    /* Header */
+    .site-header { position: fixed; z-index: 100; inset: 0 0 auto; height: 84px; border-bottom: 1px solid transparent; transition: height .3s ease, background .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .site-header.scrolled { height: 72px; background: rgba(251, 248, 242, .94); border-color: var(--line); box-shadow: 0 8px 30px rgba(43, 33, 24, .06); backdrop-filter: blur(16px); }
+    .nav-wrap { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; font: 600 20px/1 var(--serif); letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(198,123,78,.55); border-radius: 50%; color: var(--terracotta); font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(17px, 2.3vw, 31px); margin-left: auto; }
+    .nav-links a { position: relative; padding: 8px 0; color: #55473b; font-size: 11px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a::after { position: absolute; right: 0; bottom: 2px; left: 0; height: 1px; background: var(--terracotta); content: ''; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta { min-height: 43px; padding-inline: 19px; font-size: 11px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 17px; height: 1.5px; background: currentColor; transition: transform .25s ease, top .25s ease; }
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 0; content: ''; }
+    .menu-toggle span::before { top: -5px; }
+    .menu-toggle span::after { top: 5px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    /* Hero */
+    .hero { position: relative; display: flex; min-height: min(850px, 100svh); align-items: center; overflow: hidden; isolation: isolate; background: #5d4a39; color: #fffaf4; }
+    .hero::before { position: absolute; z-index: -2; inset: 0; background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600&auto=format&fit=crop') center 53%/cover no-repeat; content: ''; transform: scale(1.025); animation: hero-settle 1.4s ease-out both; }
+    .hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(29,22,17,.78) 0%, rgba(36,27,20,.55) 43%, rgba(36,27,20,.12) 100%), linear-gradient(0deg, rgba(30,23,18,.48), transparent 40%); content: ''; }
+    .hero-content { width: min(1160px, calc(100% - 56px)); margin: 58px auto 100px; }
+    .hero .eyebrow { color: #e6c69a; }
+    .hero h1 { max-width: 690px; margin: 22px 0 20px; font: 500 clamp(3.4rem, 8.4vw, 7rem)/.99 var(--serif); letter-spacing: -.055em; }
+    .hero h1 em { color: #e8c59f; font-weight: 400; }
+    .hero-copy { max-width: 465px; margin: 0; color: rgba(255,250,244,.82); font-size: clamp(14px, 1.3vw, 16px); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero .btn-outline { color: #fffaf4; border-color: rgba(255,250,244,.52); }
+    .hero .btn-outline:hover { color: var(--ink); background: #fffaf4; }
+    .hero-note { position: absolute; right: 28px; bottom: 47%; color: rgba(255,250,244,.7); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .hero-bottom { position: absolute; right: 0; bottom: 0; left: 0; border-top: 1px solid rgba(255,250,244,.24); background: rgba(37,28,21,.18); backdrop-filter: blur(8px); }
+    .hero-stats { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 25px; }
+    .hero-stat { display: flex; align-items: center; gap: 12px; color: rgba(255,250,244,.8); font-size: 11px; }
+    .hero-stat strong { color: #fffaf4; font: 500 20px var(--serif); }
+    .hero-stat small { display: block; color: rgba(255,250,244,.66); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-stat .stars { color: #e3c18b; letter-spacing: .12em; }
+    .hero-divider { width: 1px; height: 30px; background: rgba(255,250,244,.25); }
+    @keyframes hero-settle { from { opacity: .7; transform: scale(1.08); } to { opacity: 1; transform: scale(1.025); } }
+
+    /* Feature strip */
+    .features { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .feature { display: flex; min-height: 104px; align-items: center; justify-content: center; gap: 13px; padding: 20px 12px; border-right: 1px solid var(--line); }
+    .feature:first-child { border-left: 1px solid var(--line); }
+    .feature-icon { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #eee6d9; color: var(--brown); font-size: 16px; }
+    .feature span:last-child { font-size: 11px; font-weight: 700; letter-spacing: .01em; }
+
+    /* Menu */
+    .menu-section { padding: 118px 0 112px; }
+    .menu-section .section-heading { margin-bottom: 35px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn { min-height: 37px; padding: 0 17px; border: 1px solid var(--line); border-radius: 30px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 25px; }
+    .product-card { overflow: hidden; border: 1px solid rgba(43,33,24,.08); border-radius: 21px; background: var(--paper); transition: transform .35s ease, box-shadow .35s ease; }
+    .product-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .product-card[hidden] { display: none; }
+    .product-image { position: relative; height: 225px; overflow: hidden; background: #e5ddd1; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-image img { transform: scale(1.055); }
+    .tag { position: absolute; top: 16px; left: 16px; padding: 6px 11px; border: 1px solid rgba(255,255,255,.5); border-radius: 30px; background: rgba(251,248,242,.9); color: var(--brown); font-size: 9px; font-weight: 700; letter-spacing: .06em; backdrop-filter: blur(8px); }
+    .product-info { padding: 20px 21px 21px; }
+    .product-title-line { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .product-title-line h3 { margin: 0; font: 500 19px/1.25 var(--serif); }
+    .price { flex: 0 0 auto; color: var(--terracotta); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .product-info p { min-height: 43px; margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .menu-footnote { margin: 23px 0 0; color: #96897b; font-size: 10px; }
+
+    /* Story */
+    .story-section { padding: 105px 0; background: #eee7db; }
+    .story-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: clamp(44px, 8vw, 110px); }
+    .story-copy h2 { margin: 13px 0 22px; font: 500 clamp(2.5rem, 5.4vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.05em; }
+    .story-copy > p { max-width: 470px; color: #716559; font-size: 13px; line-height: 1.95; }
+    .story-quote { max-width: 450px; margin: 26px 0 30px; padding: 7px 0 7px 20px; border-left: 2px solid var(--terracotta); color: var(--brown); font: italic 18px/1.55 var(--serif); }
+    .story-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 31px; padding-top: 27px; border-top: 1px solid rgba(43,33,24,.15); }
+    .story-stat strong { display: block; font: 500 clamp(1.6rem, 3vw, 2.15rem)/1 var(--serif); }
+    .story-stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .story-visual { position: relative; min-height: 560px; }
+    .story-photo { position: absolute; inset: 0 30px 35px 0; overflow: hidden; border-radius: 220px 220px 22px 22px; box-shadow: var(--shadow); }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .story-stamp { position: absolute; right: 0; bottom: 0; display: grid; width: 142px; height: 142px; place-items: center; border: 9px solid #eee7db; border-radius: 50%; background: var(--sage); color: #fff; text-align: center; transform: rotate(8deg); }
+    .story-stamp span { max-width: 88px; font: 500 15px/1.25 var(--serif); }
+    .story-stamp small { display: block; margin-top: 3px; font: 700 8px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+
+    /* Gallery */
+    .gallery-section { padding: 115px 0 122px; }
+    .gallery-section .section-heading { margin-bottom: 37px; }
+    .gallery-grid { display: grid; grid-template-columns: 1.12fr .88fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 19px; background: #e5ddd1; }
+    .gallery-item:nth-child(1) { grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-caption { position: absolute; right: 13px; bottom: 13px; left: 13px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 12px; background: rgba(43,33,24,.43); color: #fff; font-size: 10px; font-weight: 600; backdrop-filter: blur(9px); }
+
+    /* Reviews */
+    .reviews-section { padding: 105px 0 112px; background: var(--paper); }
+    .reviews-section .section-heading { margin-bottom: 38px; }
+    .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .review-card { display: flex; min-height: 250px; flex-direction: column; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: #fffdf9; }
+    .review-stars { color: var(--gold); font-size: 13px; letter-spacing: .15em; }
+    .review-card blockquote { flex: 1; margin: 20px 0 25px; color: #54483d; font: 400 18px/1.55 var(--serif); }
+    .review-person { display: flex; align-items: center; gap: 11px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .review-avatar { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #e8dfd2; color: var(--brown); font: 500 13px var(--serif); }
+    .review-person strong { display: block; font-size: 11px; }
+    .review-person small { color: var(--muted); font-size: 9px; }
+
+    /* Contact + hours */
+    .visit-section { padding: 116px 0; }
+    .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: stretch; }
+    .visit-copy h2 { margin: 13px 0 17px; font: 500 clamp(2.4rem, 5vw, 4rem)/1.05 var(--serif); letter-spacing: -.05em; }
+    .visit-copy > p { max-width: 410px; margin-bottom: 29px; color: var(--muted); font-size: 13px; }
+    .contact-list { display: grid; gap: 17px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .contact-list li { display: flex; align-items: start; gap: 14px; color: #594d42; font-size: 12px; }
+    .contact-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #eae2d6; color: var(--brown); font-size: 13px; }
+    .contact-list strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+    .hours-card { margin-top: 27px; padding: 23px 24px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,253,249,.55); }
+    .hours-card h3 { margin: 0 0 14px; font: 500 20px var(--serif); }
+    .hours-row { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; border-bottom: 1px solid rgba(43,33,24,.08); color: #716559; font-size: 10px; }
+    .hours-row:last-child { border-bottom: 0; }
+    .hours-row strong { color: var(--ink); font-size: 10px; font-weight: 600; }
+    .map-card { position: relative; min-height: 590px; overflow: hidden; border: 1px solid rgba(43,33,24,.08); border-radius: 25px; background: #dedfd1; isolation: isolate; }
+    .map-card::before, .map-card::after { position: absolute; z-index: -1; inset: -20%; content: ''; opacity: .8; }
+    .map-card::before { background: repeating-linear-gradient(28deg, transparent 0 66px, rgba(255,255,255,.8) 67px 79px, transparent 80px 144px), repeating-linear-gradient(117deg, transparent 0 85px, rgba(255,255,255,.67) 86px 98px, transparent 99px 170px); transform: rotate(-8deg) scale(1.2); }
+    .map-card::after { inset: 32% -10% auto; height: 110px; background: #b9c7ae; transform: rotate(-19deg); }
+    .map-water { position: absolute; right: -10%; bottom: -25%; width: 75%; height: 50%; border-radius: 50% 0 0; background: #c3d1ce; transform: rotate(-17deg); }
+    .map-road { position: absolute; height: 13px; background: rgba(255,255,255,.82); box-shadow: 0 0 0 1px rgba(139,133,119,.09); }
+    .road-one { top: 29%; left: -10%; width: 120%; transform: rotate(11deg); }
+    .road-two { top: 58%; left: -14%; width: 125%; transform: rotate(-32deg); }
+    .road-three { top: -4%; left: 51%; width: 120%; transform: rotate(71deg); }
+    .road-four { top: 84%; left: 26%; width: 92%; transform: rotate(8deg); }
+    .map-label { position: absolute; color: #818274; font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .map-label.one { top: 17%; left: 12%; }
+    .map-label.two { top: 72%; right: 13%; }
+    .map-label.three { top: 42%; left: 9%; transform: rotate(-31deg); }
+    .map-pin { position: absolute; top: 42%; left: 52%; display: grid; width: 53px; height: 53px; place-items: center; border: 5px solid rgba(255,255,255,.8); border-radius: 50% 50% 50% 8px; background: var(--terracotta); color: #fff; font-size: 20px; box-shadow: 0 12px 22px rgba(43,33,24,.24); transform: rotate(-45deg); }
+    .map-pin span { transform: rotate(45deg); }
+    .map-location { position: absolute; top: calc(42% + 68px); left: 52%; width: max-content; max-width: 220px; padding: 12px 15px; border-radius: 11px; background: #fffdf9; box-shadow: 0 10px 28px rgba(43,33,24,.12); transform: translateX(-25%); }
+    .map-location strong { display: block; font: 500 15px var(--serif); }
+    .map-location small { color: var(--muted); font-size: 9px; }
+    .map-note { position: absolute; right: 17px; bottom: 15px; color: #7f8176; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Reservation */
+    .reservation-section { padding: 108px 0 115px; background: #e9e1d4; }
+    .reservation-shell { display: grid; grid-template-columns: .78fr 1.22fr; overflow: hidden; border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
+    .reservation-intro { position: relative; display: flex; min-height: 600px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 46px; background: var(--ink); color: #fffaf4; isolation: isolate; }
+    .reservation-intro::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(43,33,24,.22), rgba(43,33,24,.86)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop') center/cover; content: ''; opacity: .58; }
+    .reservation-intro .eyebrow { color: #e8c59f; }
+    .reservation-intro h2 { max-width: 390px; margin: 16px 0; font: 500 clamp(2.5rem, 4.6vw, 4rem)/1.05 var(--serif); letter-spacing: -.05em; }
+    .reservation-intro p { max-width: 300px; color: rgba(255,250,244,.76); font-size: 12px; line-height: 1.85; }
+    .reservation-bottom { color: rgba(255,250,244,.8); font-size: 10px; }
+    .reservation-bottom strong { display: block; margin-bottom: 3px; color: #fff; font: 500 18px var(--serif); }
+    .reservation-form-wrap { padding: 45px clamp(28px, 5vw, 66px); }
+    .form-heading { margin-bottom: 27px; }
+    .form-heading h3 { margin: 9px 0 6px; font: 500 28px var(--serif); }
+    .form-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px 15px; }
+    .field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #62574c; font-size: 10px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 47px; padding: 12px 14px; border: 1px solid rgba(43,33,24,.15); border-radius: 10px; outline: none; background: #fffdf9; color: var(--ink); font-size: 11px; transition: border .2s ease, box-shadow .2s ease; }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--terracotta); box-shadow: 0 0 0 3px rgba(198,123,78,.12); }
+    .field input::placeholder, .field textarea::placeholder { color: #b3a99d; }
+    .form-submit { width: 100%; margin-top: 21px; }
+    .form-note { margin: 12px 0 0; color: #9a8e81; font-size: 9px; line-height: 1.6; }
+    .form-message { display: none; margin-top: 18px; padding: 13px 15px; border: 1px solid rgba(102,128,92,.28); border-radius: 10px; background: #edf1e8; color: #40523b; font-size: 11px; }
+    .form-message.visible { display: block; }
+
+    /* Footer */
+    .site-footer { padding: 70px 0 25px; background: #2b2118; color: #f6f1e8; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr .75fr 1fr .85fr; gap: 42px; padding-bottom: 54px; }
+    .footer-brand .brand { font-size: 22px; }
+    .footer-brand .brand-mark { border-color: rgba(230,198,154,.5); color: #e6c69a; }
+    .footer-brand p { max-width: 260px; margin: 20px 0 0; color: rgba(246,241,232,.6); font-size: 11px; line-height: 1.9; }
+    .footer-col h4 { margin: 5px 0 19px; color: #e6c69a; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .footer-col a, .footer-col p { display: block; margin: 0 0 11px; color: rgba(246,241,232,.72); font-size: 10px; transition: color .2s ease; }
+    .footer-col a:hover { color: #fff; }
+    .socials { display: flex; gap: 8px; margin-top: 18px; }
+    .socials a { display: grid; width: 33px; height: 33px; place-items: center; border: 1px solid rgba(246,241,232,.23); border-radius: 50%; color: #f6f1e8; font-size: 10px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid rgba(246,241,232,.15); color: rgba(246,241,232,.43); font-size: 9px; }
+    .back-to-top { position: fixed; z-index: 90; right: 24px; bottom: 23px; display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgba(43,33,24,.1); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 18px; box-shadow: 0 8px 25px rgba(43,33,24,.13); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease; }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    @media (max-width: 960px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 10px; }
+      .nav-cta { padding-inline: 14px; }
+      .product-image { height: 190px; }
+      .story-grid { gap: 45px; }
+      .story-visual { min-height: 490px; }
+      .visit-grid { gap: 38px; }
+      .footer-grid { grid-template-columns: 1.2fr .8fr 1fr; }
+      .footer-col:last-child { grid-column: 2 / 4; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 38px, 560px); }
+      .site-header { height: 72px; }
+      .site-header.scrolled { height: 66px; }
+      .brand { font-size: 19px; }
+      .menu-toggle { display: flex; margin-left: auto; }
+      .nav-cta { display: none; }
+      .nav-links { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; padding: 90px 12vw; background: var(--paper); opacity: 0; pointer-events: none; transform: translateY(-12px); transition: opacity .25s ease, transform .25s ease; }
+      .nav-links.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 500 29px var(--serif); }
+      .nav-links a::after { display: none; }
+      .hero { min-height: 810px; min-height: 100svh; align-items: center; }
+      .hero-content { width: min(100% - 40px, 560px); margin: 80px auto 150px; }
+      .hero h1 { max-width: 520px; font-size: clamp(3.3rem, 14vw, 5.2rem); }
+      .hero-note { display: none; }
+      .hero-stats { min-height: 93px; flex-wrap: wrap; justify-content: flex-start; gap: 9px 18px; padding-block: 17px; }
+      .hero-stat { gap: 8px; font-size: 9px; }
+      .hero-stat strong { font-size: 17px; }
+      .hero-stat small { font-size: 8px; }
+      .hero-divider { height: 25px; }
+      .feature-grid { grid-template-columns: repeat(2,1fr); }
+      .feature { min-height: 79px; justify-content: flex-start; padding-left: 15px; border-bottom: 1px solid var(--line); }
+      .feature:nth-child(odd) { border-left: 1px solid var(--line); }
+      .feature:nth-child(even) { border-right: 1px solid var(--line); }
+      .feature-icon { width: 32px; height: 32px; font-size: 14px; }
+      .feature span:last-child { font-size: 10px; }
+      .menu-section, .gallery-section, .visit-section { padding: 82px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 30px; }
+      .section-heading h2 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+      .section-heading p { max-width: 400px; font-size: 12px; }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+      .product-image { height: 170px; }
+      .product-info { padding: 15px 14px 16px; }
+      .product-title-line { flex-direction: column; gap: 6px; }
+      .product-title-line h3 { font-size: 17px; }
+      .product-info p { min-height: 58px; font-size: 10px; }
+      .tag { top: 10px; left: 10px; padding: 5px 8px; font-size: 8px; }
+      .story-section { padding: 80px 0; }
+      .story-grid { grid-template-columns: 1fr; gap: 38px; }
+      .story-copy h2 { max-width: 480px; font-size: clamp(2.7rem, 11vw, 3.8rem); }
+      .story-copy > p { font-size: 12px; }
+      .story-visual { min-height: 500px; width: min(100%, 500px); margin-inline: auto; }
+      .story-photo { inset: 0 26px 27px 0; border-radius: 180px 180px 18px 18px; }
+      .story-stamp { width: 124px; height: 124px; border-width: 7px; }
+      .story-stamp span { font-size: 13px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 160px 190px; gap: 10px; }
+      .gallery-item:nth-child(1) { grid-row: auto; }
+      .gallery-item:nth-child(4) { grid-row: span 2; }
+      .gallery-item:nth-child(5) { grid-column: auto; }
+      .gallery-item:nth-child(6) { grid-column: 1; }
+      .gallery-caption { right: 8px; bottom: 8px; left: 8px; padding: 7px 9px; font-size: 8px; }
+      .reviews-section { padding: 80px 0; }
+      .review-grid { grid-template-columns: 1fr; gap: 12px; }
+      .review-card { min-height: 0; padding: 22px; }
+      .review-card blockquote { margin: 15px 0 19px; font-size: 17px; }
+      .visit-grid { grid-template-columns: 1fr; gap: 32px; }
+      .visit-copy h2 { font-size: 3rem; }
+      .map-card { min-height: 420px; }
+      .reservation-section { padding: 75px 0; }
+      .reservation-shell { grid-template-columns: 1fr; }
+      .reservation-intro { min-height: 350px; padding: 32px; }
+      .reservation-intro h2 { max-width: 400px; font-size: 3rem; }
+      .reservation-form-wrap { padding: 33px 25px 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 34px 22px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-col:last-child { grid-column: auto; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+      .back-to-top { right: 15px; bottom: 15px; width: 39px; height: 39px; }
+    }
+    @media (max-width: 390px) {
+      .hero h1 { font-size: 3.05rem; }
+      .hero-actions .btn { min-height: 46px; padding-inline: 16px; font-size: 10px; }
+      .hero-stats { gap: 8px 12px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { height: 220px; }
+      .product-title-line { flex-direction: row; align-items: center; }
+      .product-info p { min-height: 0; }
+      .story-stats { gap: 8px; }
+      .story-stat span { font-size: 8px; }
+      .gallery-grid { grid-template-rows: 160px 140px 160px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Hushtrail Coffee, inicio"><span class="brand-mark" aria-hidden="true">☕</span><span>Hushtrail Coffee</span></a>
+      <nav class="nav-links" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Menú</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#galeria">Galería</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn nav-cta" href="#reservar">Reservar mesa <span class="arrow">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-label="Bienvenidos a Hushtrail Coffee">
+      <div class="hero-content">
+        <span class="eyebrow">Un pequeño refugio en Toronto</span>
+        <h1>El arte del café,<br><em>en silencio.</em></h1>
+        <p class="hero-copy">Un buen café, una pausa sin prisa y un rincón al que siempre apetece volver. Descubre nuestra manera de disfrutar lo cotidiano.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">Ver el menú <span class="arrow">↗</span></a>
+          <a class="btn btn-outline" href="#nosotros">Nuestra historia <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-note">Café · calma · comunidad</div>
+      <div class="hero-bottom">
+        <div class="container hero-stats">
+          <div class="hero-stat"><span class="stars">★★★★★</span><span><strong>4.9</strong><small>Valoración</small></span></div>
+          <span class="hero-divider" aria-hidden="true"></span>
+          <div class="hero-stat"><strong>120+</strong><span><small>Reseñas de visitantes</small></span></div>
+          <span class="hero-divider" aria-hidden="true"></span>
+          <div class="hero-stat"><span style="color:#9aa78d;font-size:16px">●</span><span><strong style="font-size:15px">Abierto hoy</strong><small>Hasta las 18:00</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Lo que nos define">
+      <div class="container feature-grid">
+        <div class="feature"><span class="feature-icon" aria-hidden="true">◉</span><span>Café de especialidad</span></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">✳</span><span>Tostado artesanal</span></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">⌂</span><span>Ambiente tranquilo</span></div>
+        <div class="feature"><span class="feature-icon" aria-hidden="true">⌁</span><span>Wi-Fi y trabajo</span></div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Hecho con cuidado, servido con calma</span><h2>Nuestro menú<br>destacado.</h2></div>
+          <p>Ingredientes escogidos, recetas cuidadas y pequeños placeres para acompañar cualquier momento del día.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filtrar productos del menú">
+          <button class="filter-btn active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="filter-btn" type="button" data-filter="cafe" aria-pressed="false">Café</button>
+          <button class="filter-btn" type="button" data-filter="matcha" aria-pressed="false">Matcha</button>
+          <button class="filter-btn" type="button" data-filter="reposteria" aria-pressed="false">Repostería</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card reveal" data-category="cafe">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=1200&auto=format&fit=crop" alt="Espresso clásico servido en una taza pequeña" loading="lazy"><span class="tag">Popular</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Espresso Clásico</h3><span class="price">$3.50 CAD</span></div><p>Una extracción intensa y equilibrada, con notas de chocolate y un final limpio.</p></div>
+          </article>
+          <article class="product-card reveal reveal-delay-1" data-category="cafe">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop" alt="Latte cremoso en una taza de cerámica" loading="lazy"><span class="tag">Favorito</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Latte de Avellana</h3><span class="price">$5.75 CAD</span></div><p>Espresso de la casa, leche sedosa y un delicado toque de avellana tostada.</p></div>
+          </article>
+          <article class="product-card reveal reveal-delay-2" data-category="cafe">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=1200&auto=format&fit=crop" alt="Cappuccino con espuma de leche" loading="lazy"><span class="tag">Clásico</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Cappuccino Cremoso</h3><span class="price">$5.25 CAD</span></div><p>Textura aterciopelada, espuma generosa y espresso con carácter.</p></div>
+          </article>
+          <article class="product-card reveal" data-category="matcha">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=1200&auto=format&fit=crop" alt="Matcha latte verde en una taza" loading="lazy"><span class="tag">Nuevo</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Matcha Latte</h3><span class="price">$6.00 CAD</span></div><p>Matcha de sabor suave, batido al momento y combinado con leche cremosa.</p></div>
+          </article>
+          <article class="product-card reveal reveal-delay-1" data-category="reposteria">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=1200&auto=format&fit=crop" alt="Porción de tarta de queso casera" loading="lazy"><span class="tag">De temporada</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Tarta de Queso Casera</h3><span class="price">$7.50 CAD</span></div><p>Horneada en casa, delicada y cremosa, con una base dorada de galleta.</p></div>
+          </article>
+          <article class="product-card reveal reveal-delay-2" data-category="reposteria">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1200&auto=format&fit=crop" alt="Croissant de mantequilla recién horneado" loading="lazy"><span class="tag">Recién horneado</span></div>
+            <div class="product-info"><div class="product-title-line"><h3>Croissant de Mantequilla</h3><span class="price">$4.25 CAD</span></div><p>Capas ligeras y crujientes, con mantequilla y aroma recién salido del horno.</p></div>
+          </article>
+        </div>
+        <p class="menu-footnote">Precios en dólares canadienses (CAD). Impuestos incluidos.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="nosotros">
+      <div class="container story-grid">
+        <div class="story-copy reveal">
+          <span class="eyebrow">Nuestra historia</span>
+          <h2>Un lugar para bajar el ritmo.</h2>
+          <p>Hushtrail nació en 2019 con una idea sencilla: hacer del café una pausa de verdad. Empezamos con un pequeño espacio en Queen Street West, una buena máquina y muchas ganas de compartir lo que nos inspira.</p>
+          <p>Hoy seguimos cuidando cada detalle: seleccionamos cafés de origen, tostamos en pequeños lotes y preparamos cada taza con atención. Queremos que aquí encuentres tu mesa favorita, tu aroma de siempre y un momento solo para ti.</p>
+          <blockquote class="story-quote">“El mejor momento del día puede ser tan sencillo como sentarse, respirar y disfrutar una buena taza.”</blockquote>
+          <div class="story-stats">
+            <div class="story-stat"><strong>2019</strong><span>Año de fundación</span></div>
+            <div class="story-stat"><strong>12</strong><span>Variedades de café</span></div>
+            <div class="story-stat"><strong>98%</strong><span>Clientes satisfechos</span></div>
+          </div>
+        </div>
+        <div class="story-visual reveal reveal-delay-1">
+          <div class="story-photo"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop" alt="Barista preparando café en la barra de una cafetería" loading="lazy"></div>
+          <div class="story-stamp"><span>Pequeños lotes,<small>gran cuidado</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Una mirada a nuestro espacio</span><h2>Momentos Hushtrail.</h2></div>
+          <p>La luz de la mañana, el aroma del café recién molido y esos detalles que hacen que quieras quedarte un poco más.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Taza de café recién preparado" loading="lazy"><figcaption class="gallery-caption">Una pausa bien servida</figcaption></figure>
+          <figure class="gallery-item reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="Interior cálido y acogedor de una cafetería" loading="lazy"><figcaption class="gallery-caption">Nuestro rincón en Queen</figcaption></figure>
+          <figure class="gallery-item reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=1200&auto=format&fit=crop" alt="Café y un libro sobre una mesa" loading="lazy"><figcaption class="gallery-caption">Tiempo para ti</figcaption></figure>
+          <figure class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop" alt="Latte art en una taza de café" loading="lazy"><figcaption class="gallery-caption">Arte en cada taza</figcaption></figure>
+          <figure class="gallery-item reveal reveal-delay-1"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Panadería y bollería recién horneada" loading="lazy"><figcaption class="gallery-caption">Algo recién horneado</figcaption></figure>
+          <figure class="gallery-item reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Barista sirviendo café en una cafetería" loading="lazy"><figcaption class="gallery-caption">Hecho con dedicación</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="resenas">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Palabras que nos alegran el día</span><h2>Lo que se siente<br>al volver.</h2></div>
+          <p>Una taza sabe mejor cuando se comparte. Gracias por hacernos parte de vuestros días.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card reveal"><div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El mejor café de la zona. El latte de avellana es espectacular y el ambiente es perfecto para trabajar.”</blockquote><div class="review-person"><span class="review-avatar">SM</span><span><strong>Sarah Mitchell</strong><small>Toronto · visitante</small></span></div></article>
+          <article class="review-card reveal reveal-delay-1"><div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Un lugar tranquilo y elegante. El cappuccino es cremoso y la tarta de queso, obligatoria.”</blockquote><div class="review-person"><span class="review-avatar">JC</span><span><strong>James Carter</strong><small>Toronto · visitante</small></span></div></article>
+          <article class="review-card reveal reveal-delay-2"><div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Mi cafetería favorita en Toronto. Personal amable, café de especialidad de verdad y un espacio precioso.”</blockquote><div class="review-person"><span class="review-avatar">ET</span><span><strong>Emily Thompson</strong><small>Toronto · visitante</small></span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="contacto">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <span class="eyebrow">Ven a visitarnos</span>
+          <h2>Tu mesa te espera.</h2>
+          <p>Estamos en el corazón de Queen Street West. Pasa a saludarnos, disfruta tu café favorito o quédate un rato más.</p>
+          <ul class="contact-list">
+            <li><span class="contact-icon" aria-hidden="true">⌖</span><span><strong>Dirección</strong>123 Queen St W, Toronto, ON, Canadá</span></li>
+            <li><span class="contact-icon" aria-hidden="true">✆</span><span><strong>Teléfono</strong><a href="tel:+14165550134">+1 (416) 555-0134</a></span></li>
+            <li><span class="contact-icon" aria-hidden="true">✉</span><span><strong>Correo</strong><a href="mailto:hola@hushtrailcoffee.ca">hola@hushtrailcoffee.ca</a></span></li>
+          </ul>
+          <div class="hours-card">
+            <h3>Horario de apertura</h3>
+            <div class="hours-row"><span>Lunes – Viernes</span><strong>7:00 – 18:00</strong></div>
+            <div class="hours-row"><span>Sábado</span><strong>8:00 – 18:00</strong></div>
+            <div class="hours-row"><span>Domingo</span><strong>8:00 – 16:00</strong></div>
+          </div>
+        </div>
+        <div class="map-card reveal reveal-delay-1" role="img" aria-label="Mapa ilustrativo de la ubicación de Hushtrail Coffee en Queen Street West, Toronto">
+          <div class="map-water"></div><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-road road-three"></span><span class="map-road road-four"></span>
+          <span class="map-label one">Queen Street W</span><span class="map-label two">University Ave</span><span class="map-label three">Osgoode</span>
+          <span class="map-pin"><span>☕</span></span><div class="map-location"><strong>Hushtrail Coffee</strong><small>123 Queen St W · Toronto</small></div>
+          <span class="map-note">Mapa ilustrativo · no a escala</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation-section" id="reservar">
+      <div class="container">
+        <div class="reservation-shell reveal">
+          <div class="reservation-intro">
+            <div><span class="eyebrow">Un sitio para ti</span><h2>Hagamos espacio para una pausa.</h2><p>Cuéntanos cuándo te gustaría venir. Nos encantará preparar tu mesa para una visita tranquila.</p></div>
+            <div class="reservation-bottom"><strong>Hushtrail Coffee</strong>Queen Street West · Toronto, Canadá</div>
+          </div>
+          <div class="reservation-form-wrap">
+            <div class="form-heading"><span class="eyebrow">Reserva tu mesa</span><h3>Nos vemos pronto.</h3><p>Completa los detalles y recibirás una confirmación en esta demo.</p></div>
+            <form id="reservationForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="guestName">Nombre completo</label><input id="guestName" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required minlength="2"></div>
+                <div class="field"><label for="guestEmail">Correo electrónico</label><input id="guestEmail" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required></div>
+                <div class="field"><label for="bookingDate">Fecha</label><input id="bookingDate" name="date" type="date" required></div>
+                <div class="field"><label for="bookingTime">Hora</label><select id="bookingTime" name="time" required><option value="">Selecciona una hora</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+                <div class="field"><label for="guestCount">Número de personas</label><select id="guestCount" name="people" required><option value="">Selecciona</option><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option></select></div>
+                <div class="field"><label for="guestMessage">Mensaje (opcional)</label><input id="guestMessage" name="message" type="text" placeholder="Algún detalle que debamos saber"></div>
+              </div>
+              <button class="btn form-submit" type="submit">Solicitar reserva <span class="arrow">↗</span></button>
+              <p class="form-note">Esta es una demostración: el formulario valida los datos y muestra una confirmación en pantalla, pero no envía una reserva real.</p>
+              <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">☕</span><span>Hushtrail Coffee</span></a><p>Un café de especialidad y un rincón tranquilo en Queen Street West. Ven por el aroma, quédate por el momento.</p><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">p</a></div></div>
+        <div class="footer-col"><h4>Explora</h4><a href="#menu">Nuestro menú</a><a href="#nosotros">Nuestra historia</a><a href="#galeria">Galería</a><a href="#resenas">Reseñas</a><a href="#reservar">Reservas</a></div>
+        <div class="footer-col"><h4>Encuéntranos</h4><p>123 Queen St W<br>Toronto, ON, Canadá</p><a href="tel:+14165550134">+1 (416) 555-0134</a><a href="mailto:hola@hushtrailcoffee.ca">hola@hushtrailcoffee.ca</a></div>
+        <div class="footer-col"><h4>Estamos aquí</h4><p>Lun – Vie · 7:00 – 18:00</p><p>Sábado · 8:00 – 18:00</p><p>Domingo · 8:00 – 16:00</p><a href="#contacto">Ver ubicación ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="currentYear"></span> Hushtrail Coffee. Todos los derechos reservados.</span><span>Hecho con calma, en Toronto.</span></div>
+    </div>
+  </footer>
+
+  <a class="back-to-top" id="backToTop" href="#inicio" aria-label="Volver arriba">↑</a>
+
+  <script>
+    // Header, mobile navigation and back-to-top control.
+    const header = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    const backToTop = document.getElementById('backToTop');
+
+    function updateScrollUI() {
+      const isScrolled = window.scrollY > 30;
+      header.classList.toggle('scrolled', isScrolled);
+      backToTop.classList.toggle('visible', window.scrollY > 500);
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    function closeMenu() {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menú');
+      document.body.classList.remove('menu-open');
+    }
+    menuToggle.addEventListener('click', () => {
+      const willOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(willOpen));
+      menuToggle.setAttribute('aria-label', willOpen ? 'Cerrar menú' : 'Abrir menú');
+      mainNav.classList.toggle('open', willOpen);
+      document.body.classList.toggle('menu-open', willOpen);
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); });
+
+    // Menu category filters.
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        productCards.forEach(card => {
+          card.hidden = selected !== 'todos' && card.dataset.category !== selected;
+        });
+      });
+    });
+
+    // Reveal sections only when they enter the viewport.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('in-view'));
+    }
+
+    // Front-end reservation form validation and demo confirmation.
+    const reservationForm = document.getElementById('reservationForm');
+    const dateInput = document.getElementById('bookingDate');
+    const formMessage = document.getElementById('formMessage');
+    const localToday = new Date();
+    const localDate = new Date(localToday.getTime() - localToday.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = localDate;
+
+    reservationForm.addEventListener('submit', event => {
+      event.preventDefault();
+      formMessage.classList.remove('visible');
+      if (!reservationForm.checkValidity()) {
+        reservationForm.reportValidity();
+        return;
+      }
+      const formData = new FormData(reservationForm);
+      const guest = String(formData.get('name')).trim();
+      const date = String(formData.get('date'));
+      const time = String(formData.get('time'));
+      const people = String(formData.get('people'));
+      const [year, month, day] = date.split('-');
+      const formattedDate = new Date(Number(year), Number(month) - 1, Number(day)).toLocaleDateString('es-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+      formMessage.textContent = `¡Gracias, ${guest}! Tu solicitud de mesa para ${people} ${people === '1' ? 'persona' : 'personas'} el ${formattedDate} a las ${time} quedó registrada en esta demo.`;
+      formMessage.classList.add('visible');
+      reservationForm.reset();
+      dateInput.min = localDate;
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
